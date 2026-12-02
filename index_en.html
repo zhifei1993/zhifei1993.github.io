@@ -160,6 +160,7 @@ var _hmt = _hmt || [];
     </li><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.frontiersin.org/research-topics/86587/advances-in-graph-representation-learning-methods-and-applications" target="_blank" style="color:#214b8d;">Special Issue: Advances in Graph Representation Learning: Methods and Applications.</a></p>
     
 
+    <li>2026.12 &nbsp;&nbsp;&nbsp;One paper is accepted by AAAI 2027.</li>
     <li>2026.09 &nbsp;&nbsp;&nbsp;One paper is accepted by NeurIPS 2026.</li>
     <li>2026.07 &nbsp;&nbsp;&nbsp;One paper is accepted by ACM MM 2026.</li>
 	<li>2026.06 &nbsp;&nbsp;&nbsp;One paper is accepted by IEEE TBD.</li>
@@ -262,7 +263,7 @@ var _hmt = _hmt || [];
 
 
   <p style="text-align:justify; padding-left:35px; padding-top:15px">
-    (Note: * Corresponding author，<a href="https://scholar.google.com/citations?hl=cn&user=aC2qAuEAAAAJ" target="_blank" style="color:#000;"><i class="fa-brands fa-google-scholar"></i> Google Scholar Citations 1400+</a>)</p>
+    (Note: * Corresponding author，<a href="https://scholar.google.com/citations?hl=cn&user=aC2qAuEAAAAJ" target="_blank" style="color:#000;"><i class="fa-brands fa-google-scholar"></i> Google Scholar Citations 1500+</a>)</p>
 
 
 <style>
@@ -394,7 +395,7 @@ var _hmt = _hmt || [];
     More Perspectives, Stronger Signals: Multi-Perspective Enhancement and Progressive Fusion for Multimodal Entity Representation Learning[C].
     <i>Proceedings of the 34th ACM International Conference on Multimedia</i>,
     2026.
-    (<b>Accepted, CCF A</b>)
+    (<b>CCF A, Accepted</b>)
   </li>
 
   <li class="pub-item" data-topic="kg">
@@ -517,6 +518,15 @@ var _hmt = _hmt || [];
   <!-- ===================== 推荐系统方向 ===================== -->
   <p class="pub-section" data-topic="rec" style="text-align:center;padding-top:30px"><b>Recommendation Systems</b></p>
 
+  
+  <li class="pub-item" data-topic="rec">
+    Zhou D, Chen H, et al, <b>Li Z*</b>.
+    Reading Between Modalities: Learning from Cross-Modal Consensus and Disagreement for Multimodal Recommendation[C].
+    <i>Proceedings of the AAAI Conference on Artificial Intelligence</i>,
+    2027. 
+    (<b>CCF A, Accepted</b>)
+  </li>
+
   <li class="pub-item" data-topic="rec">
     <b>Li Z</b>, Chen L, Yi J, et al.
     KeenKT: Knowledge Mastery-State Disambiguation for Knowledge Tracing[C].
@@ -605,6 +615,7 @@ var _hmt = _hmt || [];
     const text = li.innerText || li.textContent || '';
     const match = text.match(/\b(19\d{2}|20\d{2})\b/);
     const y = match ? match[1] : '';
+
     if (y) {
       li.dataset.year = y;
       yearSet.add(y);
@@ -613,15 +624,15 @@ var _hmt = _hmt || [];
     }
   });
 
-  // 2) 年份按钮：2024+ 单独列出，<=2023 合并
+  // 2) 年份按钮：2027、2026、2025单独列出，2024及以前合并
   const years = Array.from(yearSet)
     .map(y => Number(y))
     .filter(n => !Number.isNaN(n))
-    .sort((a,b)=> b - a);
+    .sort((a,b) => b - a);
 
-  const hasLe2023 = years.some(y => y <= 2023);
+  const hasLe2024 = years.some(y => y <= 2024);
 
-  years.filter(y => y >= 2024).forEach(y => {
+  years.filter(y => y >= 2025).forEach(y => {
     const btn = document.createElement('button');
     btn.className = 'pub-btn';
     btn.type = 'button';
@@ -630,32 +641,37 @@ var _hmt = _hmt || [];
     yearFilters.appendChild(btn);
   });
 
-  if (hasLe2023) {
+  if (hasLe2024) {
     const btn = document.createElement('button');
     btn.className = 'pub-btn';
     btn.type = 'button';
-    btn.dataset.year = 'le2023';
-    btn.textContent = 'Before 2023';
+    btn.dataset.year = 'le2024';
+    btn.textContent = 'Before 2024';
     yearFilters.appendChild(btn);
   }
 
+  // 3) 默认筛选条件
   let currentTopic = 'all';
   let currentYear = '2026';
 
   function setActive(container, attr, value){
     container.querySelectorAll('.pub-btn').forEach(b => {
-      if (b.dataset[attr] === value) b.classList.add('active');
-      else b.classList.remove('active');
+      if (b.dataset[attr] === value)
+        b.classList.add('active');
+      else
+        b.classList.remove('active');
     });
   }
 
+  // 4) 应用筛选条件
   function applyFilters(){
     items.forEach(li => {
-      const okTopic = (currentTopic === 'all') || (li.dataset.topic === currentTopic);
+      const okTopic = (currentTopic === 'all')
+        || (li.dataset.topic === currentTopic);
 
       const okYear = (currentYear === 'all')
-        || (currentYear === 'le2023'
-            ? (Number(li.dataset.year) <= 2023)
+        || (currentYear === 'le2024'
+            ? (Number(li.dataset.year) <= 2024)
             : (li.dataset.year === currentYear));
 
       li.classList.toggle('pub-hidden', !(okTopic && okYear));
@@ -663,30 +679,39 @@ var _hmt = _hmt || [];
 
     sections.forEach(sec => {
       const t = sec.dataset.topic;
-      const hasVisible = items.some(li => li.dataset.topic === t && !li.classList.contains('pub-hidden'));
+      const hasVisible = items.some(li =>
+        li.dataset.topic === t
+        && !li.classList.contains('pub-hidden')
+      );
+
       sec.classList.toggle('pub-hidden', !hasVisible);
     });
   }
 
+  // 5) 研究方向筛选
   topicFilters.addEventListener('click', (e) => {
     const btn = e.target.closest('.pub-btn');
     if (!btn) return;
+
     currentTopic = btn.dataset.topic || 'all';
     setActive(topicFilters, 'topic', currentTopic);
     applyFilters();
   });
 
+  // 6) 发表年份筛选
   yearFilters.addEventListener('click', (e) => {
     const btn = e.target.closest('.pub-btn');
     if (!btn) return;
+
     currentYear = btn.dataset.year || 'all';
     setActive(yearFilters, 'year', currentYear);
     applyFilters();
   });
 
-
+  // 7) 初始化
   setActive(topicFilters, 'topic', currentTopic);
   setActive(yearFilters, 'year', currentYear);
+
   applyFilters();
 })();
 </script>

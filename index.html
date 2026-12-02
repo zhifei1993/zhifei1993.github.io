@@ -168,7 +168,7 @@ var _hmt = _hmt || [];
     <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.frontiersin.org/research-topics/86587/advances-in-graph-representation-learning-methods-and-applications" target="_blank" style="color:#214b8d;">专刊主题: Advances in Graph Representation Learning: Methods and Applications</a></p>
     
 	
-    
+    <li>2026.12 &nbsp;&nbsp;&nbsp;本科生周东升论文被CCF A类会议AAAI 2027录用！</li>
     <li>2026.11 &nbsp;&nbsp;&nbsp;本科生朱梓萌、褚志欣、田荟琳、熊慧茹等同学荣获挑战杯“揭榜挂帅”擂台赛全国特等奖！</li>
     <li>2026.10 &nbsp;&nbsp;&nbsp;博士生熊晨伊、硕士生秦紫玥、陈丽帆、王怡然、本科生马洪建获得2026年国家奖学金！</li>
     <li>2026.09 &nbsp;&nbsp;&nbsp;博士生熊晨伊论文被CCF A类会议NeurIPS 2026录用！</li>
@@ -289,8 +289,6 @@ var _hmt = _hmt || [];
 
     <li>2025.03-2027.02 &nbsp;&nbsp;&nbsp;湖北省自然科学基金面上项目（2025AFB653），<b>主持</b></li>
 
-    <!-- <li>2024.02-2026.01 &nbsp;&nbsp;&nbsp;智能感知系统与安全教育部重点实验室开放基金，<b>主持</b></li> -->
-
     <li>2021.01-2024.12 &nbsp;&nbsp;&nbsp;国家自然科学基金面上项目（62077020），<b>参与</b></li>
 
 </ul>
@@ -309,7 +307,7 @@ var _hmt = _hmt || [];
   <p style="text-align:justify; padding-left:35px; padding-top:15px">
     (注：*通讯作者，详细列表见
     <a href="https://scholar.google.com/citations?hl=cn&user=aC2qAuEAAAAJ" target="_blank" style="color:#000;">
-      <i class="fa-brands fa-google-scholar"></i> Google Scholar Citations 1400+ 
+      <i class="fa-brands fa-google-scholar"></i> Google Scholar Citations 1500+ 
     </a>)
   </p>
 
@@ -423,7 +421,7 @@ var _hmt = _hmt || [];
     Agree to Disagree: Multimodal Autonomous Negotiation and Calibration for Entity Representation Learning[C].
     <i>Advances in Neural Information Processing Systems</i>,
     2026.
-    (<b>Accepted, CCF A</b>)
+    (<b>CCF A, Accepted</b>)
   </li>
 
   <li class="pub-item" data-topic="kg">
@@ -578,6 +576,16 @@ var _hmt = _hmt || [];
 
   <!-- ===================== 推荐系统方向 ===================== -->
   <p class="pub-section" data-topic="rec" style="text-align:center;padding-top:30px"><b>推荐系统方向</b></p>
+
+  
+  <li class="pub-item" data-topic="rec">
+    Zhou D, Chen H, et al, <b>Li Z*</b>.
+    Reading Between Modalities: Learning from Cross-Modal Consensus and Disagreement for Multimodal Recommendation[C].
+    <i>Proceedings of the AAAI Conference on Artificial Intelligence</i>,
+    2027. 
+    (<b>CCF A, Accepted</b>)
+  </li>
+
 
   <li class="pub-item" data-topic="rec">
     <b>Li Z</b>, Chen L, Yi J, et al.
@@ -747,6 +755,7 @@ var _hmt = _hmt || [];
     const text = li.innerText || li.textContent || '';
     const match = text.match(/\b(19\d{2}|20\d{2})\b/);
     const y = match ? match[1] : '';
+
     if (y) {
       li.dataset.year = y;
       yearSet.add(y);
@@ -755,15 +764,15 @@ var _hmt = _hmt || [];
     }
   });
 
-  // 2) 年份按钮：2024+ 单独列出，<=2023 合并
+  // 2) 年份按钮：2027、2026、2025单独列出，2024及以前合并
   const years = Array.from(yearSet)
     .map(y => Number(y))
     .filter(n => !Number.isNaN(n))
-    .sort((a,b)=> b - a);
+    .sort((a,b) => b - a);
 
-  const hasLe2023 = years.some(y => y <= 2023);
+  const hasLe2024 = years.some(y => y <= 2024);
 
-  years.filter(y => y >= 2024).forEach(y => {
+  years.filter(y => y >= 2025).forEach(y => {
     const btn = document.createElement('button');
     btn.className = 'pub-btn';
     btn.type = 'button';
@@ -772,32 +781,37 @@ var _hmt = _hmt || [];
     yearFilters.appendChild(btn);
   });
 
-  if (hasLe2023) {
+  if (hasLe2024) {
     const btn = document.createElement('button');
     btn.className = 'pub-btn';
     btn.type = 'button';
-    btn.dataset.year = 'le2023';
-    btn.textContent = '2023及以前';
+    btn.dataset.year = 'le2024';
+    btn.textContent = '2024及以前';
     yearFilters.appendChild(btn);
   }
 
+  // 3) 默认筛选条件
   let currentTopic = 'all';
   let currentYear = '2026';
 
   function setActive(container, attr, value){
     container.querySelectorAll('.pub-btn').forEach(b => {
-      if (b.dataset[attr] === value) b.classList.add('active');
-      else b.classList.remove('active');
+      if (b.dataset[attr] === value)
+        b.classList.add('active');
+      else
+        b.classList.remove('active');
     });
   }
 
+  // 4) 应用筛选条件
   function applyFilters(){
     items.forEach(li => {
-      const okTopic = (currentTopic === 'all') || (li.dataset.topic === currentTopic);
+      const okTopic = (currentTopic === 'all')
+        || (li.dataset.topic === currentTopic);
 
       const okYear = (currentYear === 'all')
-        || (currentYear === 'le2023'
-            ? (Number(li.dataset.year) <= 2023)
+        || (currentYear === 'le2024'
+            ? (Number(li.dataset.year) <= 2024)
             : (li.dataset.year === currentYear));
 
       li.classList.toggle('pub-hidden', !(okTopic && okYear));
@@ -805,27 +819,36 @@ var _hmt = _hmt || [];
 
     sections.forEach(sec => {
       const t = sec.dataset.topic;
-      const hasVisible = items.some(li => li.dataset.topic === t && !li.classList.contains('pub-hidden'));
+      const hasVisible = items.some(li =>
+        li.dataset.topic === t
+        && !li.classList.contains('pub-hidden')
+      );
+
       sec.classList.toggle('pub-hidden', !hasVisible);
     });
   }
 
+  // 5) 研究方向筛选
   topicFilters.addEventListener('click', (e) => {
     const btn = e.target.closest('.pub-btn');
     if (!btn) return;
+
     currentTopic = btn.dataset.topic || 'all';
     setActive(topicFilters, 'topic', currentTopic);
     applyFilters();
   });
 
+  // 6) 发表年份筛选
   yearFilters.addEventListener('click', (e) => {
     const btn = e.target.closest('.pub-btn');
     if (!btn) return;
+
     currentYear = btn.dataset.year || 'all';
     setActive(yearFilters, 'year', currentYear);
     applyFilters();
   });
 
+  // 7) 初始化
   setActive(topicFilters, 'topic', currentTopic);
   setActive(yearFilters, 'year', currentYear);
 
@@ -846,7 +869,7 @@ var _hmt = _hmt || [];
 
 <ul style="text-align:justify; text-justify:inter-ideograph; padding-left:20px; padding-right:20px;">
 
-    指导学生在SCI一区/二区、CCF A/B类期刊和会议发表论文30余篇（其中本科生发表CCF A/SCI一区论文5篇）。团队学生获挑战杯“揭榜挂帅”擂台赛全国特等奖和一等奖各1项，信通赛（大唐杯）及蓝桥杯等学科竞赛全国一等奖4项，本科生及研究生国家奖学金7人次。团队目前从事知识图谱、推荐系统、智能问答、知识追踪等教育智能计算与应用相关方向研究，欢迎计算机、教育技术等相关专业，具备扎实的数学、英语基础和编程能力，对科研感兴趣且自驱能力强的同学邮件联系我（附个人简历）。
+    指导学生在SCI一区/二区、CCF A/B类期刊和会议发表论文30余篇（其中本科生发表CCF A/SCI一区论文6篇）。团队学生获挑战杯“揭榜挂帅”擂台赛全国特等奖和一等奖各1项，信通赛（大唐杯）及蓝桥杯等学科竞赛全国一等奖4项，本科生及研究生国家奖学金7人次。团队目前从事知识图谱、推荐系统、智能问答、知识追踪等教育智能计算与应用相关方向研究，欢迎计算机、教育技术等相关专业，具备扎实的数学、英语基础和编程能力，对科研感兴趣且自驱能力强的同学邮件联系我（附个人简历）。
 
 </ul>
 
